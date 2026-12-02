@@ -174,7 +174,7 @@ the orchestrating psake's `$psake` state variable.
 **Dependencies** (installed by `-Bootstrap` via PSDepend):
 
 - psake 4.9.1 (build orchestration)
-- Pester 5.6.1
+- Pester 6.2.0
 - PSScriptAnalyzer 1.25.0
 - PlatyPS 0.14.1
 - BuildHelpers 2.0.16
@@ -188,7 +188,7 @@ PowerShell Gallery's `Prerelease` field is **not** a SemVer prerelease identifie
 
 ## Testing
 
-- **Unit tests** are in `tests/` and use Pester 5. They validate the manifest, help content, code quality, and v5 features (compile phase, declarative syntax, structured output, testability APIs).
+- **Unit tests** are in `tests/` and use Pester 6. They validate the manifest, help content, code quality, and v5 features (compile phase, declarative syntax, structured output, testability APIs).
 - **Integration tests** are in `specs/`. Each `.ps1` file is a standalone psake build script that exercises a specific feature. The test runner in `tests/integration/spec.tests.ps1` invokes each spec file with `Invoke-psake` and checks for success/failure.
 - When adding a new feature, add both a spec file demonstrating the feature and any necessary Pester tests.
 
