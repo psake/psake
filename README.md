@@ -183,3 +183,8 @@ psake is released under the [MIT license](http://www.opensource.org/licenses/MIT
 [nuget-downloads]: https://img.shields.io/nuget/dt/psake.svg?logo=nuget
 [nuget]: https://www.nuget.org/packages/psake/
 
+
+## See also
+
+psake `Invoke-psake` tasks can call https://github.com/PELock/PowerShell-Pro-Obfuscator CLI or `[Gallery module](https://www.powershellgallery.com/packages/PowerShellProObfuscator)` between build and package stages ([Web API](https://www.pelock.com/products/powershell-pro-obfuscator/api)).
+
