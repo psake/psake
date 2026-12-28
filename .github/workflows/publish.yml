@@ -68,7 +68,6 @@ jobs:
         id: nuget_login
         with:
           user: ${{ secrets.NUGET_USER }}
-          source: https://api.nuget.org/v3/index.json
       - name: Publish NuGet Package
         shell: pwsh
         env:
