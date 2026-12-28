@@ -58,10 +58,19 @@ jobs:
       always() && (github.event_name == 'push' || inputs.publish_nuget) &&
       (github.event_name != 'workflow_dispatch' || !inputs.publish_module || needs.publish_module.result == 'success')
     runs-on: windows-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
+      - name: NuGet Login
+        uses: NuGet/login@v1
+        id: nuget_login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+          source: https://api.nuget.org/v3/index.json
       - name: Publish NuGet Package
         shell: pwsh
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
         run: ./build.ps1 -Task PublishNuget -Bootstrap
