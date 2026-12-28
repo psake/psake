@@ -320,6 +320,15 @@ function PublishNuget {
     }
 }
 
+function Publish {
+    [DependsOn('PublishPSGallery')]
+    [CmdletBinding()]
+    param()
+
+    # The shared psake/.github PublishModule.yml workflow calls
+    # ./build.ps1 -Task Publish. Keep this name in sync with that workflow.
+}
+
 function PublishPSGallery {
     [DependsOn('Build')]
     [CmdletBinding()]

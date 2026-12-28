@@ -169,6 +169,10 @@ the orchestrating psake's `$psake` state variable.
 
 # Show available tasks
 ./build.ps1 -Docs
+
+# Publish to the PowerShell Gallery. `Publish` is the name the shared
+# psake/.github PublishModule.yml workflow calls; it runs PublishPSGallery.
+./build.ps1 -Task Publish -Bootstrap
 ```
 
 **Dependencies** (installed by `-Bootstrap` via PSDepend):
